@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizzería Bella Napoli - Las Mejores Pizzas Artesanales</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #d32f2f 0%, #c62828 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23f4a460" width="1200" height="600"/><circle cx="600" cy="300" r="200" fill="%23d32f2f" opacity="0.3"/><circle cx="400" cy="200" r="150" fill="%23ffd700" opacity="0.2"/><circle cx="800" cy="400" r="180" fill="%23228b22" opacity="0.2"/></svg>');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 60px;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+            animation: fadeInDown 1s;
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            animation: fadeInUp 1s;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: #d32f2f;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            animation: fadeInUp 1.2s;
+        }
+
+        .btn:hover {
+            background: #b71c1c;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+        }
+
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #d32f2f;
+        }
+
+        .pizzas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .pizza-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .pizza-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .pizza-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+        }
+
+        .pizza-content {
+            padding: 1.5rem;
+        }
+
+        .pizza-content h3 {
+            color: #d32f2f;
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        .pizza-content p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+
+        .features {
+            background: #f5f5f5;
+            padding: 5rem 2rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: #d32f2f;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact {
+            background: linear-gradient(135deg, #d32f2f 0%, #c62828 100%);
+            color: white;
+            text-align: center;
+            padding: 5rem 2rem;
+        }
+
+        .contact h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            font-size: 1.1rem;
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">🍕 Bella Napoli</div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#pizzas">Pizzas</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>Las Mejores Pizzas Artesanales</h1>
+            <p>Auténtico sabor italiano en cada bocado</p>
+            <a href="#pizzas" class="btn">Ver Nuestro Menú</a>
+        </div>
+    </section>
+
+    <section id="pizzas" class="section">
+        <h2 class="section-title">Nuestras Pizzas Especiales</h2>
+        <div class="pizzas-grid">
+            <div class="pizza-card">
+                <div class="pizza-image">🍕</div>
+                <div class="pizza-content">
+                    <h3>Margarita</h3>
+                    <p>Tomate, mozzarella fresca, albahaca y aceite de oliva extra virgen</p>
+                    <span class="price">$12.99</span>
+                </div>
+            </div>
+
+            <div class="pizza-card">
+                <div class="pizza-image">🍕</div>
+                <div class="pizza-content">
+                    <h3>Pepperoni</h3>
+                    <p>Salsa de tomate, mozzarella y generosas rodajas de pepperoni</p>
+                    <span class="price">$14.99</span>
+                </div>
+            </div>
+
+            <div class="pizza-card">
+                <div class="pizza-image">🍕</div>
+                <div class="pizza-content">
+                    <h3>Cuatro Quesos</h3>
+                    <p>Mozzarella, gorgonzola, parmesano y queso de cabra</p>
+                    <span class="price">$15.99</span>
+                </div>
+            </div>
+
+            <div class="pizza-card">
+                <div class="pizza-image">🍕</div>
+                <div class="pizza-content">
+                    <h3>Hawaiana</h3>
+                    <p>Jamón, piña, mozzarella y salsa especial</p>
+                    <span class="price">$13.99</span>
+                </div>
+            </div>
+
+            <div class="pizza-card">
+                <div class="pizza-image">🍕</div>
+                <div class="pizza-content">
+                    <h3>Vegetariana</h3>
+                    <p>Pimientos, champiñones, cebolla, aceitunas y tomate</p>
+                    <span class="price">$13.99</span>
+                </div>
+            </div>
+
+            <div class="pizza-card">
+                <div class="pizza-image">🍕</div>
+                <div class="pizza-content">
+                    <h3>Suprema</h3>
+                    <p>Pepperoni, salchicha, pimientos, cebolla y champiñones</p>
+                    <span class="price">$16.99</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="nosotros" class="features">
+        <h2 class="section-title">¿Por Qué Elegirnos?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🔥</div>
+                <h3>Horno de Leña</h3>
+                <p>Cocinadas en horno tradicional italiano a 400°C</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🌾</div>
+                <h3>Masa Artesanal</h3>
+                <p>Fermentación lenta de 48 horas para máximo sabor</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🧀</div>
+                <h3>Ingredientes Premium</h3>
+                <p>Productos frescos y de la más alta calidad</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🚚</div>
+                <h3>Entrega Rápida</h3>
+                <p>Caliente y fresca en menos de 30 minutos</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="contact">
+        <h2>¡Haz Tu Pedido Ahora!</h2>
+        <p>Estamos listos para preparar tu pizza perfecta</p>
+        <a href="tel:+1234567890" class="btn" style="background: white; color: #d32f2f;">Llamar Ahora</a>
+        <div class="contact-info">
+            <div class="contact-item">📞 +123 456 7890</div>
+            <div class="contact-item">📧 info@bellanapoli.com</div>
+            <div class="contact-item">📍 Calle Principal 123, Ciudad</div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Pizzería Bella Napoli. Todos los derechos reservados.</p>
+    </footer>
+</body>
+</html>
